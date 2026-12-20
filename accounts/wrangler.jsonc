@@ -1,0 +1,25 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Accounts shared by every game on *.bencrook.com (see src/index.js).
+  // No routes and no workers.dev address: games reach it only through a service binding.
+  "name": "bencrook-accounts",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "vars": {
+    "RP_ID": "bencrook.com",            // passkeys work on bencrook.com and every subdomain
+    "RP_NAME": "bencrook.com",
+    "COOKIE_DOMAIN": "bencrook.com",    // one sign-in for every game
+    "ORIGINS": "https://speedle.bencrook.com" // pages allowed to sign in; add each new game here
+  },
+  // Secret: PEPPER (wrangler secret put PEPPER -c accounts/wrangler.jsonc)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bencrook-accounts",
+      "database_id": "ea72ed84-4f8a-417f-a941-4875394fb8d9",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

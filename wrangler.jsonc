@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "speedle",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  // Cloudflare creates the DNS record and certificate for a custom domain on deploy.
+  "routes": [{ "pattern": "speedle.bencrook.com", "custom_domain": true }],
+  "workers_dev": true, // the old address stays up and forwards pages to the custom domain (see src/worker.js)
+  // scripts/build.mjs copies public/ to dist/ with versioned asset URLs (cache-busting).
+  "build": { "command": "node scripts/build.mjs", "watch_dir": "public" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "speedle",
+      "database_id": "09be9f86-d1d5-4b89-9abb-7b98b5475266",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Accounts, shared by every game on *.bencrook.com (accounts/wrangler.jsonc).
+  "services": [{ "binding": "ACCOUNTS", "service": "bencrook-accounts" }],
+  "vars": {
+    // Passkey credential ids allowed into /admin (comma-separated). Not secret: a
+    // passkey can only be used by whoever holds it.
+    "ADMIN_PASSKEYS": "JCrYlOu2I6BxvQzQOPP-dbsKbLE" // bencrook
+  },
+  "observability": { "enabled": true }
+}

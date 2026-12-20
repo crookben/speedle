@@ -1,0 +1,20 @@
+{
+  "name": "speedle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev -c wrangler.jsonc -c accounts/wrangler.jsonc --persist-to .wrangler/state",
+    "deploy": "wrangler deploy",
+    "deploy:accounts": "wrangler deploy -c accounts/wrangler.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply speedle --local --persist-to .wrangler/state && wrangler d1 migrations apply bencrook-accounts --local -c accounts/wrangler.jsonc --persist-to .wrangler/state",
+    "db:migrate": "wrangler d1 migrations apply speedle --remote",
+    "db:migrate:accounts": "wrangler d1 migrations apply bencrook-accounts --remote -c accounts/wrangler.jsonc",
+    "words": "node scripts/build-words.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.2.1"
+  }
+}
